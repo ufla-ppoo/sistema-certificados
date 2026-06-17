@@ -77,7 +77,7 @@ public final class PdfUtils {
                             Standard14Fonts.FontName.HELVETICA),
                     8);
 
-            content.newLineAtOffset(20, 20);
+            content.newLineAtOffset(20, 30);
 
             content.showText(texto);
 
