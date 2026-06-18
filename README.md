@@ -322,7 +322,12 @@ private void adicionarSelo(PDDocument documento, String texto) throws IOExceptio
 
 Após a implementação de todas as funcionalidades, reflita sobre o exercício e responda:
 
-Se você não conhecesse o padrão de projeto utilizado, como teria implementado a solução? 
+a) Como a API CertiTech consegue gerar certificados com comportamentos adicionais, sem que 
+seja necessário modificar o código da API?
+
+> Responda aqui.
+
+b) Se você não conhecesse o padrão de projeto utilizado, como teria implementado a solução? 
 Quais seriam os problemas dessa implementação alternativa?
 
 > Responda aqui.
