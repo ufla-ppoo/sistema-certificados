@@ -91,14 +91,19 @@ forma que novos comportamentos possam ser adicionados aos certificados sem alter
 
 Neste passo, você deve executar o programa atual para testar seu funcionamento e estudar o código 
 existente para entender como a biblioteca CertiTech é utilizada. Portanto, não há commit a ser feito.
-- Mas, lembre-se, entender o código existente é fundamental para a implementação dos próximos passos, 
+
+- Teste o programa adicionando mais de um participante a algum evento e confira os arquivos PDF gerados.
+- Lembre-se, entender o código existente é fundamental para a implementação dos próximos passos, 
   então dedique um tempo para isso.
 
 
 # Passo 1 - Análise da Primeira Necessidade
 
-A empresa na qual você trabalha recebeu a requisição de um cliente, para que seja incluída nos
-certificados uma **nota rodapé contendo um código de validação**.
+A empresa na qual você trabalha recebeu a requisição de um cliente, para que os certificados
+possam ter uma **nota rodapé contendo um código de validação**.
+- O texto da nota de rodapé deve ser o seguinte: `Código de validação: NNNN"`, onde `NNNN` é o código 
+de validação do certificado, que pode ser obtido por meio do método `getCodigo()` da interface 
+`IDadosCertificado`.
 
 Entretanto, nem todos os eventos devem possuir esse rodapé. Alguns eventos precisarão e outros não.
 
@@ -115,12 +120,19 @@ Justifique sua resposta.
 
 > Responda aqui.
 
+Faça a modelagem para a aplicação do padrão de projeto no sistema atual, apresentando abaixo um 
+diagrama de classes que deixe claro como o padrão será implementado.
+
+- Por enquanto, não se preocupe com os detalhes de implementação de como fazer a alteração no
+  PDF, usando a classe `PDDocument`.
+
+```mermaid
+
+```
+
 # Passo 2 - Implementação da Nota de Rodapé
 
 Agora você deve implementar a solução usando o padrão de projeto identificado no passo anterior.
-O texto da nota de rodapé deve ser o seguinte: `Código de validação: NNNN"`, onde `NNNN` é o código 
-de validação do certificado, que pode ser obtido por meio do método `getCodigo()` da interface 
-`IDadosCertificado`.
 
 Em uma situação real, seria responsabilidade sua e da sua equipe desenvolver toda a lógica de 
 manipulação de PDF necessária para acrescentar o rodapé.
@@ -168,7 +180,7 @@ Novamente:
 - e não é permitido modificar o código da API CertiTech.
 
 Além disso, o sistema deve ser flexível de forma que seja possível combinar a borda com o rodapé, 
-ou seja, um certificado pode conter ambos, apenas um deles ou nenhum dos dois;
+ou seja, um certificado pode conter ambos, apenas um deles ou nenhum dos dois.
 
 Implemente essa nova funcionalidade utilizando a mesma solução de projeto adotada anteriormente.
 Para facilitar a implementação, você pode usar o código fornecido abaixo para adicionar a borda 
@@ -197,8 +209,21 @@ private void adicionarBorda(PDDocument documento) throws IOException {
 }
 ```
 
+# Passo 4 - Reflexão sobre o Exercício
 
-# Passo 4 - Inclusão de Marca d'Água
+Após a implementação das duas primeiras novas funcionalidades, reflita sobre o exercício e responda:
+
+a) Como a API CertiTech consegue gerar certificados com comportamentos adicionais, sem que 
+seja necessário modificar o código da API?
+
+> Responda aqui.
+
+b) Se você não conhecesse o padrão de projeto utilizado, como teria implementado a solução? 
+Quais seriam os problemas dessa implementação alternativa?
+
+> Responda aqui.
+
+# Passo 5 - Inclusão de Marca d'Água
 
 A empresa recebeu uma nova demanda.
 Alguns certificados deverão conter uma marca d'água indicando uma situação específica, por exemplo:
@@ -241,7 +266,7 @@ private void adicionarMarcaDagua(PDDocument documento, String texto) throws IOEx
 }
 ```
 
-# Passo 5 - Inclusão de Selo
+# Passo 6 - Inclusão de Selo
 
 Por fim, a empresa decidiu disponibilizar certificados contendo um selo visual indicando uma 
 característica específica do certificado.
@@ -317,18 +342,4 @@ private void adicionarSelo(PDDocument documento, String texto) throws IOExceptio
     }
 }
 ```
-
-# Passo 6 - Reflexão sobre o Exercício
-
-Após a implementação de todas as funcionalidades, reflita sobre o exercício e responda:
-
-a) Como a API CertiTech consegue gerar certificados com comportamentos adicionais, sem que 
-seja necessário modificar o código da API?
-
-> Responda aqui.
-
-b) Se você não conhecesse o padrão de projeto utilizado, como teria implementado a solução? 
-Quais seriam os problemas dessa implementação alternativa?
-
-> Responda aqui.
 
