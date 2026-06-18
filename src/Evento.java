@@ -12,6 +12,12 @@ public class Evento {
     private int cargaHoraria;
     private List<String> participantes;
 
+    /**
+     * Construtor da classe Evento.
+     * @param nome O nome do evento.
+     * @param dataHora A data e hora do evento.
+     * @param cargaHoraria A carga horária do evento em horas.
+     */
     public Evento(String nome, LocalDateTime dataHora, int cargaHoraria) {
         this.nome = nome;
         this.dataHora = dataHora;
